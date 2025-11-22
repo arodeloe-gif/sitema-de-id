@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Identificación de Rol</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f4f7;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #003366;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .contenedor {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px;
+        }
+
+        .roles {
+            display: flex;
+            gap: 20px;
+        }
+
+        .rol {
+            width: 220px;
+            text-align: center;
+            border-radius: 10px;
+            padding: 15px;
+            background-color: #ffcccc;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .rol.azul {
+            background-color: #66b3ff;
+            color: white;
+        }
+
+        .rol img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .calendario {
+            width: 300px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        form {
+            background-color: white;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        label, select, button {
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button {
+            background-color: #003366;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0055aa;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Sistema de Gestión de Proyectos - Identificación de Rol</h1>
+    </header>
+
+    <form id="cuestionario">
+        <h3>Cuestionario de Identificación de Rol</h3>
+        <label>¿Supervisas a un equipo?</label>
+        <select id="pregunta1">
+            <option value="si">Sí</option>
+            <option value="no">No</option>
+        </select>
+
+        <label>¿Tienes asignación de tareas o supervisión de proyectos?</label>
+        <select id="pregunta2">
+            <option value="si">Sí</option>
+            <option value="no">No</option>
+        </select>
+
+        <label>¿Solo recibes tareas individuales para ejecutar?</label>
+        <select id="pregunta3">
+            <option value="si">Sí</option>
+            <option value="no">No</option>
+        </select>
+
+        <button type="button" onclick="identificarRol()">Identificar Rol</button>
+    </form>
+
+    <div class="contenedor">
+        <div class="roles">
+            <div id="gerente" class="rol">
+                <img src="manager.jpg" alt="Gerente">
+                <h3>Proyecto Manager</h3>
+                <p>$150</p>
+            </div>
+
+            <div id="lider" class="rol">
+                <img src="liderazgo.jpg" alt="Líder">
+                <h3>Liderazgo de Equipos</h3>
+                <p>$120</p>
+            </div>
+
+            <div id="colaborador" class="rol">
+                <img src="colaborador.jpg" alt="Colaborador">
+                <h3>Colaborador Eficaz</h3>
+                <p>$100</p>
+            </div>
+        </div>
+
+        <div class="calendario">
+            <h3>Calendario de Entregas</h3>
+            <p>🗓️ 03 Nov - Inicio Proyecto A</p>
+            <p>🗓️ 10 Nov - Revisión de avances</p>
+            <p>🗓️ 20 Nov - Entrega final</p>
+        </div>
+    </div>
+
+    <script>
+        function identificarRol() {
+            let p1 = document.getElementById("pregunta1").value;
+            let p2 = document.getElementById("pregunta2").value;
+            let p3 = document.getElementById("pregunta3").value;
+
+            let gerente = document.getElementById("gerente");
+            let lider = document.getElementById("lider");
+            let colaborador = document.getElementById("colaborador");
+
+            gerente.classList.remove("azul");
+            lider.classList.remove("azul");
+            colaborador.classList.remove("azul");
+
+            if (p1 === "si" && p2 === "si" && p3 === "no") {
+                gerente.classList.add("azul");
+            } else if (p1 === "no" && p2 === "si" && p3 === "no") {
+                lider.classList.add("azul");
+            } else if (p3 === "si") {
+                colaborador.classList.add("azul");
+            } else {
+                alert("Las respuestas no determinan un rol claro.");
+            }
+        }
+    </script>
+</body>
+</html>
